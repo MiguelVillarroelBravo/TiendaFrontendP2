@@ -2,13 +2,20 @@ import {
   AuthResponse,
   BoletaCreatePayload,
   BoletaDto,
+  BoletaEstadoPayload,
   CategoriaDto,
+  CategoriaPayload,
   ErrorResponseDto,
+  EstadoBoleta,
   LoginPayload,
   ProductoDto,
   ProductoFiltros,
+  ProductoPayload,
   RegisterPayload,
   UsuarioAuth,
+  UsuarioCreatePayload,
+  UsuarioDto,
+  UsuarioUpdatePayload,
 } from '../types/api';
 
 export const AUTH_TOKEN_KEY = 'norbert_auth_token';
@@ -197,6 +204,26 @@ export const categoriasApi = {
       skipAuth: true,
     });
   },
+
+  crear(payload: CategoriaPayload): Promise<CategoriaDto> {
+    return apiFetch<CategoriaDto>('/api/v1/categorias', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  actualizar(id: number, payload: CategoriaPayload): Promise<CategoriaDto> {
+    return apiFetch<CategoriaDto>(`/api/v1/categorias/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  eliminar(id: number): Promise<void> {
+    return apiFetch<void>(`/api/v1/categorias/${id}`, {
+      method: 'DELETE',
+    });
+  },
 };
 
 export const productosApi = {
@@ -227,6 +254,26 @@ export const productosApi = {
       skipAuth: true,
     });
   },
+
+  crear(payload: ProductoPayload): Promise<ProductoDto> {
+    return apiFetch<ProductoDto>('/api/v1/productos', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  actualizar(id: number, payload: ProductoPayload): Promise<ProductoDto> {
+    return apiFetch<ProductoDto>(`/api/v1/productos/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  eliminar(id: number): Promise<void> {
+    return apiFetch<void>(`/api/v1/productos/${id}`, {
+      method: 'DELETE',
+    });
+  },
 };
 
 export const boletasApi = {
@@ -243,9 +290,71 @@ export const boletasApi = {
     });
   },
 
+  listarTodas(estado?: EstadoBoleta): Promise<BoletaDto[]> {
+    const params = new URLSearchParams();
+    if (estado) {
+      params.set('estado', estado);
+    }
+    const query = params.toString();
+    return apiFetch<BoletaDto[]>(
+      `/api/v1/boletas${query ? `?${query}` : ''}`,
+      {
+        method: 'GET',
+      }
+    );
+  },
+
   obtenerPorId(id: number): Promise<BoletaDto> {
     return apiFetch<BoletaDto>(`/api/v1/boletas/${id}`, {
       method: 'GET',
+    });
+  },
+
+  actualizarEstado(id: number, estado: EstadoBoleta): Promise<BoletaDto> {
+    const payload: BoletaEstadoPayload = { estado };
+    return apiFetch<BoletaDto>(`/api/v1/boletas/${id}/estado`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  eliminar(id: number): Promise<void> {
+    return apiFetch<void>(`/api/v1/boletas/${id}`, {
+      method: 'DELETE',
+    });
+  },
+};
+
+export const usuariosApi = {
+  listar(): Promise<UsuarioDto[]> {
+    return apiFetch<UsuarioDto[]>('/api/v1/usuarios', {
+      method: 'GET',
+    });
+  },
+
+  obtenerPorId(id: number): Promise<UsuarioDto> {
+    return apiFetch<UsuarioDto>(`/api/v1/usuarios/${id}`, {
+      method: 'GET',
+    });
+  },
+
+  crear(payload: UsuarioCreatePayload): Promise<UsuarioDto> {
+    return apiFetch<UsuarioDto>('/api/v1/usuarios', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  actualizar(id: number, payload: UsuarioUpdatePayload): Promise<UsuarioDto> {
+    return apiFetch<UsuarioDto>(`/api/v1/usuarios/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  eliminar(id: number): Promise<void> {
+    return apiFetch<void>(`/api/v1/usuarios/${id}`, {
+      method: 'DELETE',
     });
   },
 };

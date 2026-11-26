@@ -5,7 +5,7 @@ export type EstadoBoleta =
   | 'PAGADA'
   | 'ENVIADA'
   | 'ENTREGADA'
-  | 'ANULADA';
+  | 'CANCELADA';
 
 export interface UsuarioAuth {
   id: number;
@@ -19,6 +19,32 @@ export interface UsuarioAuth {
 }
 
 export type UsuarioResponse = UsuarioAuth;
+
+export interface UsuarioDto extends UsuarioAuth {
+  fechaCreacion: string;
+}
+
+export interface UsuarioCreatePayload {
+  run?: string;
+  nombre: string;
+  apellido: string;
+  correo: string;
+  contrasena: string;
+  direccion?: string;
+  rol: Rol;
+  activo?: boolean;
+}
+
+export interface UsuarioUpdatePayload {
+  run?: string;
+  nombre: string;
+  apellido: string;
+  correo: string;
+  contrasena?: string;
+  direccion?: string;
+  rol: Rol;
+  activo: boolean;
+}
 
 export interface AuthResponse {
   token: string;
@@ -57,11 +83,13 @@ export interface CategoriaDto {
   activa: boolean;
 }
 
-export interface CategoriaRequest {
+export interface CategoriaPayload {
   nombre: string;
   descripcion?: string;
   activa?: boolean;
 }
+
+export type CategoriaRequest = CategoriaPayload;
 
 export interface ProductoDto {
   id: number;
@@ -77,9 +105,9 @@ export interface ProductoDto {
   categoriaNombre: string;
 }
 
-export interface ProductoRequest {
+export interface ProductoPayload {
   nombre: string;
-  marca?: string;
+  marca: string;
   descripcion?: string;
   precio: number;
   stock: number;
@@ -87,6 +115,8 @@ export interface ProductoRequest {
   activo?: boolean;
   categoriaId: number;
 }
+
+export type ProductoRequest = ProductoPayload;
 
 export interface ProductoFiltros {
   categoriaId?: number;
@@ -137,4 +167,8 @@ export interface BoletaCreatePayload {
   comuna: string;
   indicaciones?: string;
   items: BoletaCreateItemPayload[];
+}
+
+export interface BoletaEstadoPayload {
+  estado: EstadoBoleta;
 }

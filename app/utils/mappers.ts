@@ -1,5 +1,58 @@
 import { Product } from '../context/CartContext';
-import { BoletaCreateItemPayload, ProductoDto } from '../types/api';
+import { ApiError } from '../services/api';
+import {
+  BoletaCreateItemPayload,
+  BoletaDto,
+  EstadoBoleta,
+  ProductoDto,
+} from '../types/api';
+
+export const ESTADOS_BOLETA: readonly EstadoBoleta[] = [
+  'PENDIENTE',
+  'PAGADA',
+  'ENVIADA',
+  'ENTREGADA',
+  'CANCELADA',
+];
+
+export function claseBadgeEstado(estado: EstadoBoleta): string {
+  switch (estado) {
+    case 'PAGADA':
+      return 'bg-success';
+    case 'ENVIADA':
+      return 'bg-info text-dark';
+    case 'ENTREGADA':
+      return 'bg-primary';
+    case 'CANCELADA':
+      return 'bg-danger';
+    case 'PENDIENTE':
+    default:
+      return 'bg-warning text-dark';
+  }
+}
+
+export function formatearDireccionBoleta(
+  boleta: Pick<BoletaDto, 'calle' | 'departamento' | 'comuna' | 'region'>
+): string {
+  const depto = boleta.departamento ? `, Depto ${boleta.departamento}` : '';
+  return `${boleta.calle}${depto}, ${boleta.comuna}, ${boleta.region}`;
+}
+
+export function formatearMensajeApiError(err: unknown, fallback: string): string {
+  if (err instanceof ApiError) {
+    if (err.validationErrors && Object.keys(err.validationErrors).length > 0) {
+      const detalles = Object.entries(err.validationErrors)
+        .map(([campo, msg]) => `${campo}: ${msg}`)
+        .join(' | ');
+      return `${err.message} (${detalles})`;
+    }
+    return err.message;
+  }
+  if (err instanceof Error && err.message) {
+    return err.message;
+  }
+  return fallback;
+}
 
 /**
  * Formatea un monto numérico en pesos chilenos (ej: 6999 -> "$6.999").

@@ -4,24 +4,13 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import ProtectedRoute from '../components/ProtectedRoute';
 import { ApiError, boletasApi } from '../services/api';
-import { BoletaDto, EstadoBoleta } from '../types/api';
-import { formatearFechaCL, formatearPrecioCLP } from '../utils/mappers';
-
-function claseBadgeEstado(estado: EstadoBoleta): string {
-  switch (estado) {
-    case 'PAGADA':
-      return 'bg-success';
-    case 'ENVIADA':
-      return 'bg-info text-dark';
-    case 'ENTREGADA':
-      return 'bg-primary';
-    case 'ANULADA':
-      return 'bg-danger';
-    case 'PENDIENTE':
-    default:
-      return 'bg-warning text-dark';
-  }
-}
+import { BoletaDto } from '../types/api';
+import {
+  claseBadgeEstado,
+  formatearDireccionBoleta,
+  formatearFechaCL,
+  formatearPrecioCLP,
+} from '../utils/mappers';
 
 function MisPedidosContent() {
   const [boletas, setBoletas] = useState<BoletaDto[]>([]);
@@ -130,9 +119,7 @@ function MisPedidosContent() {
                   {boleta.correoCliente})
                 </div>
                 <div className="col-12 col-md-6">
-                  <strong>Despacho:</strong> {boleta.calle}
-                  {boleta.departamento ? `, Depto ${boleta.departamento}` : ''}, {boleta.comuna},{' '}
-                  {boleta.region}
+                  <strong>Despacho:</strong> {formatearDireccionBoleta(boleta)}
                 </div>
                 {boleta.indicaciones && (
                   <div className="col-12">
