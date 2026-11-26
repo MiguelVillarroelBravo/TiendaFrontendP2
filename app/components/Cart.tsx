@@ -1,13 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-
-interface Product {
-  id: string;
-  category: string;
-  name: string;
-  price: string;
-  stocked: boolean;
-}
+import { Product, precioANumero } from '../context/CartContext';
+import { formatearPrecioCLP } from '../utils/mappers';
 
 interface CartProps {
   cart: Product[];
@@ -15,6 +9,11 @@ interface CartProps {
 }
 
 export default function Cart({ cart, onRemoveFromCart }: CartProps) {
+  const total = cart.reduce(
+    (suma, item) => suma + (item.precioNumerico ?? precioANumero(item.price)),
+    0
+  );
+
   return (
     <div className="p-4 rounded-4 bg-white shadow-glam">
       <h4 className="mb-3 fw-bold d-flex align-items-center justify-content-between" style={{ color: '#c2185b' }}>
@@ -46,13 +45,17 @@ export default function Cart({ cart, onRemoveFromCart }: CartProps) {
             ))}
           </ul>
           <div className="p-3 rounded-3" style={{ backgroundColor: '#fff9fa', border: '1px solid #f8bbd0' }}>
-            <div className="d-flex justify-content-between fw-bold">
+            <div className="d-flex justify-content-between small mb-1">
               <span>Total de productos:</span>
-              <span style={{ color: '#c2185b' }}>{cart.length}</span>
-              <Link href="/checkout" className="btn btn-glam w-100 mt-3" style={{ borderRadius: '25px' }}>
-                Ir a pagar
-              </Link>
+              <span className="fw-bold" style={{ color: '#c2185b' }}>{cart.length}</span>
             </div>
+            <div className="d-flex justify-content-between fw-bold mb-3">
+              <span>Total estimado:</span>
+              <span style={{ color: '#c2185b' }}>{formatearPrecioCLP(total)}</span>
+            </div>
+            <Link href="/checkout" className="btn btn-glam w-100" style={{ borderRadius: '25px' }}>
+              Ir a pagar
+            </Link>
           </div>
         </div>
       )}

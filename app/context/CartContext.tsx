@@ -8,6 +8,12 @@ export interface Product {
   name: string;
   price: string;
   stocked: boolean;
+  stock?: number;
+  marca?: string;
+  descripcion?: string;
+  imagenUrl?: string;
+  categoriaId?: number;
+  precioNumerico?: number;
 }
 
 // Convierte "$6.999" en el número 6999
@@ -34,7 +40,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) => prev.filter((_, i) => i !== index));
   const clearCart = () => setCart([]);
 
-  const total = cart.reduce((suma, item) => suma + precioANumero(item.price), 0);
+  const total = cart.reduce(
+    (suma, item) => suma + (item.precioNumerico ?? precioANumero(item.price)),
+    0
+  );
 
   return (
     <CartContext.Provider value={{ cart, total, addToCart, removeFromCart, clearCart }}>

@@ -1,14 +1,20 @@
 import {
   AuthResponse,
+  BoletaCreatePayload,
+  BoletaDto,
+  CategoriaDto,
   ErrorResponseDto,
   LoginPayload,
+  ProductoDto,
+  ProductoFiltros,
   RegisterPayload,
   UsuarioAuth,
 } from '../types/api';
 
 export const AUTH_TOKEN_KEY = 'norbert_auth_token';
 
-const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+const RAW_API_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'https://tiendabackendp3.onrender.com';
 export const API_BASE_URL = RAW_API_URL.replace(/\/+$/, '');
 
 export class ApiError extends Error {
@@ -165,6 +171,81 @@ export const authApi = {
     return apiFetch<AuthResponse>('/api/v1/auth/refresh', {
       method: 'POST',
       token,
+    });
+  },
+};
+
+export const categoriasApi = {
+  listar(soloActivas?: boolean): Promise<CategoriaDto[]> {
+    const params = new URLSearchParams();
+    if (soloActivas !== undefined) {
+      params.set('soloActivas', String(soloActivas));
+    }
+    const query = params.toString();
+    return apiFetch<CategoriaDto[]>(
+      `/api/v1/categorias${query ? `?${query}` : ''}`,
+      {
+        method: 'GET',
+        skipAuth: true,
+      }
+    );
+  },
+
+  obtenerPorId(id: number): Promise<CategoriaDto> {
+    return apiFetch<CategoriaDto>(`/api/v1/categorias/${id}`, {
+      method: 'GET',
+      skipAuth: true,
+    });
+  },
+};
+
+export const productosApi = {
+  listar(filtros?: ProductoFiltros): Promise<ProductoDto[]> {
+    const params = new URLSearchParams();
+    if (filtros?.categoriaId !== undefined) {
+      params.set('categoriaId', String(filtros.categoriaId));
+    }
+    if (filtros?.buscar !== undefined && filtros.buscar.trim() !== '') {
+      params.set('buscar', filtros.buscar.trim());
+    }
+    if (filtros?.soloActivos !== undefined) {
+      params.set('soloActivos', String(filtros.soloActivos));
+    }
+    const query = params.toString();
+    return apiFetch<ProductoDto[]>(
+      `/api/v1/productos${query ? `?${query}` : ''}`,
+      {
+        method: 'GET',
+        skipAuth: true,
+      }
+    );
+  },
+
+  obtenerPorId(id: number): Promise<ProductoDto> {
+    return apiFetch<ProductoDto>(`/api/v1/productos/${id}`, {
+      method: 'GET',
+      skipAuth: true,
+    });
+  },
+};
+
+export const boletasApi = {
+  crear(payload: BoletaCreatePayload): Promise<BoletaDto> {
+    return apiFetch<BoletaDto>('/api/v1/boletas', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  listarMisBoletas(): Promise<BoletaDto[]> {
+    return apiFetch<BoletaDto[]>('/api/v1/boletas/mis-boletas', {
+      method: 'GET',
+    });
+  },
+
+  obtenerPorId(id: number): Promise<BoletaDto> {
+    return apiFetch<BoletaDto>(`/api/v1/boletas/${id}`, {
+      method: 'GET',
     });
   },
 };

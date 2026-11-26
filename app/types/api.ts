@@ -18,6 +18,8 @@ export interface UsuarioAuth {
   activo: boolean;
 }
 
+export type UsuarioResponse = UsuarioAuth;
+
 export interface AuthResponse {
   token: string;
   tipo: 'Bearer';
@@ -51,29 +53,51 @@ export interface ErrorResponseDto {
 export interface CategoriaDto {
   id: number;
   nombre: string;
-  descripcion?: string | null;
+  descripcion: string | null;
+  activa: boolean;
+}
+
+export interface CategoriaRequest {
+  nombre: string;
+  descripcion?: string;
   activa?: boolean;
 }
 
 export interface ProductoDto {
   id: number;
-  codigo?: string | null;
   nombre: string;
-  descripcion?: string | null;
+  marca: string | null;
+  descripcion: string | null;
   precio: number;
   stock: number;
-  stockCritico?: number | null;
-  imagenUrl?: string | null;
+  disponible: boolean;
+  imagenUrl: string | null;
+  activo: boolean;
+  categoriaId: number;
+  categoriaNombre: string;
+}
+
+export interface ProductoRequest {
+  nombre: string;
+  marca?: string;
+  descripcion?: string;
+  precio: number;
+  stock: number;
+  imagenUrl?: string;
   activo?: boolean;
-  categoriaId?: number | null;
-  categoriaNombre?: string | null;
-  categoria?: CategoriaDto | null;
+  categoriaId: number;
+}
+
+export interface ProductoFiltros {
+  categoriaId?: number;
+  buscar?: string;
+  soloActivos?: boolean;
 }
 
 export interface DetalleBoletaDto {
-  id?: number;
+  id: number;
   productoId: number;
-  productoNombre?: string;
+  productoNombre: string;
   cantidad: number;
   precioUnitario: number;
   subtotal: number;
@@ -81,14 +105,20 @@ export interface DetalleBoletaDto {
 
 export interface BoletaDto {
   id: number;
-  numeroBoleta?: string;
+  numeroBoleta: string;
+  usuarioId: number;
+  usuarioCorreo: string;
   fechaEmision: string;
   total: number;
   estado: EstadoBoleta;
-  direccionEnvio?: string | null;
-  usuarioId?: number;
-  usuarioNombre?: string;
-  usuarioCorreo?: string;
+  nombreCliente: string;
+  apellidosCliente: string;
+  correoCliente: string;
+  calle: string;
+  departamento: string | null;
+  region: string;
+  comuna: string;
+  indicaciones: string | null;
   detalles: DetalleBoletaDto[];
 }
 
@@ -98,6 +128,13 @@ export interface BoletaCreateItemPayload {
 }
 
 export interface BoletaCreatePayload {
-  direccionEnvio?: string;
-  detalles: BoletaCreateItemPayload[];
+  nombreCliente: string;
+  apellidosCliente: string;
+  correoCliente: string;
+  calle: string;
+  departamento?: string;
+  region: string;
+  comuna: string;
+  indicaciones?: string;
+  items: BoletaCreateItemPayload[];
 }

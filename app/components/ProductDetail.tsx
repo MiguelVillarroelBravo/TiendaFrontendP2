@@ -18,12 +18,50 @@ export default function ProductDetail({ product, onAddToCart }: ProductDetailPro
 
   return (
     <div className="p-4 rounded-4 bg-white shadow-glam">
-      <span className="badge badge-gold mb-2">{product.category}</span>
+      <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span className="badge badge-gold">{product.category}</span>
+        {product.marca && (
+          <span className="badge bg-light text-dark border">{product.marca}</span>
+        )}
+      </div>
+
+      {product.imagenUrl && (
+        <div className="mb-3 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={product.imagenUrl}
+            alt={product.name}
+            className="img-fluid rounded-3"
+            style={{ maxHeight: '280px', objectFit: 'cover' }}
+          />
+        </div>
+      )}
+
       <h2 className="fw-bold">{product.name}</h2>
-      <p className="fw-bold fs-3" style={{ color: '#c2185b' }}>{product.price}</p>
-      <p className={product.stocked ? 'text-success' : 'text-danger'}>
-        {product.stocked ? 'Disponible' : 'Agotado'}
-      </p>
+
+      {product.marca && (
+        <p className="text-muted small mb-2">
+          Marca: <strong>{product.marca}</strong>
+        </p>
+      )}
+
+      <p className="fw-bold fs-3 mb-2" style={{ color: '#c2185b' }}>{product.price}</p>
+
+      {product.descripcion && (
+        <p className="text-secondary mb-3">{product.descripcion}</p>
+      )}
+
+      <div className="mb-3">
+        <p className={`mb-1 fw-semibold ${product.stocked ? 'text-success' : 'text-danger'}`}>
+          {product.stocked ? 'Disponible' : 'Agotado'}
+        </p>
+        {typeof product.stock === 'number' && (
+          <p className="text-muted small mb-0">
+            Stock disponible: {product.stock}{' '}
+            {product.stock === 1 ? 'unidad' : 'unidades'}
+          </p>
+        )}
+      </div>
 
       {agregado && (
         <div className="alert alert-success py-2" role="alert">
