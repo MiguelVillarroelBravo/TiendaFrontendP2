@@ -5,13 +5,18 @@ import { Product } from '../context/CartContext';
 interface ProductCatalogProps {
   products: Product[];
   onAddToCart: (product: Product) => void;
+  titulo?: string;
 }
 
-export default function ProductCatalog({ products, onAddToCart }: ProductCatalogProps) {
+export default function ProductCatalog({
+  products,
+  onAddToCart,
+  titulo = 'Catálogo de Productos',
+}: ProductCatalogProps) {
   return (
     <div>
       <h3 className="mb-4 fw-bold" style={{ color: '#c2185b' }}>
-        Catálogo de Productos
+        {titulo}
       </h3>
       {products.length === 0 ? (
         <div className="p-4 rounded-4 bg-white shadow-glam text-center text-muted">
