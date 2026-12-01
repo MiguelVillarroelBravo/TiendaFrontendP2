@@ -179,7 +179,7 @@ function VendedorContent() {
             <div className="col-12 col-md-5 text-md-end">
               <button
                 type="button"
-                className="btn btn-outline-secondary btn-sm fw-semibold w-100 w-md-auto"
+                className="btn btn-outline-secondary btn-sm fw-semibold btn-responsive-auto"
                 onClick={() => void cargarProductos()}
               >
                 Actualizar listado
@@ -342,7 +342,7 @@ function VendedorContent() {
             <div className="col-12 col-md-6 text-md-end">
               <button
                 type="button"
-                className="btn btn-outline-secondary btn-sm fw-semibold w-100 w-md-auto"
+                className="btn btn-outline-secondary btn-sm fw-semibold btn-responsive-auto"
                 onClick={() => void cargarBoletas(estadoFiltro)}
               >
                 Actualizar órdenes

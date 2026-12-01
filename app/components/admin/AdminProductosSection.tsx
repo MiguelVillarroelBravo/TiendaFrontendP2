@@ -387,10 +387,10 @@ export default function AdminProductosSection({
       {productosFiltrados.length === 0 ? (
         <div className="text-center py-4 text-muted">No hay productos registrados.</div>
       ) : (
-        <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+        <div className="table-responsive table-wrapper-glam">
+          <table className="table table-hover table-glam">
             <thead>
-              <tr className="text-muted small">
+              <tr>
                 <th>ID</th>
                 <th>Nombre</th>
                 <th>Marca</th>

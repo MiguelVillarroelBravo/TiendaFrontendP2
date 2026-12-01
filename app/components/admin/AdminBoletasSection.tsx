@@ -176,10 +176,10 @@ export default function AdminBoletasSection({
           No se encontraron órdenes para el filtro seleccionado.
         </div>
       ) : (
-        <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+        <div className="table-responsive table-wrapper-glam">
+          <table className="table table-hover table-glam">
             <thead>
-              <tr className="text-muted small">
+              <tr>
                 <th>N° Boleta</th>
                 <th>Fecha</th>
                 <th>Cliente</th>
@@ -336,10 +336,10 @@ export default function AdminBoletasSection({
             )}
           </div>
 
-          <div className="table-responsive">
-            <table className="table table-sm bg-white align-middle mb-0">
+          <div className="table-responsive table-wrapper-glam">
+            <table className="table table-sm table-glam bg-white mb-0">
               <thead>
-                <tr className="text-muted small">
+                <tr>
                   <th>Producto</th>
                   <th className="text-center">Cantidad</th>
                   <th className="text-end">Precio unitario</th>

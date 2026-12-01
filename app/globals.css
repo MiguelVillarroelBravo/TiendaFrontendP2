@@ -34,43 +34,6 @@ body {
   box-shadow: 0 12px 30px rgba(194, 24, 91, 0.15) !important;
 }
 
-.product-card-img-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background-color: var(--bg-soft);
-  overflow: hidden;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.product-card-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.product-card-glam:hover .product-card-img-wrap img {
-  transform: scale(1.03);
-}
-
-.product-card-body-glam {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  padding: 1rem;
-}
-
-.product-card-footer-glam {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
 .btn-glam {
   background: linear-gradient(135deg, #c2185b, #e91e63);
   color: white !important;
@@ -89,9 +52,14 @@ body {
   cursor: not-allowed;
 }
 
-.badge-gold {
+.btn-responsive-auto {
+  width: auto;
+}
+
+.badge-gold,
+.badge.badge-gold {
   background-color: #fdf6e2;
-  color: #8a6d1c;
+  color: #6b4f0f;
   border: 1px solid #d4af37;
   font-weight: 600;
   border-radius: 12px;
@@ -190,13 +158,15 @@ body {
   white-space: nowrap;
 }
 
+@media (max-width: 575.98px) {
+  .btn-responsive-auto {
+    width: 100%;
+  }
+}
+
 @media (max-width: 576px) {
   .panel-header-glam {
     padding: 1rem;
-  }
-
-  .product-card-body-glam {
-    padding: 0.85rem;
   }
 
   .table-glam thead th,

@@ -377,10 +377,10 @@ export default function AdminUsuariosSection({
       {usuarios.length === 0 ? (
         <div className="text-center py-4 text-muted">No hay usuarios registrados.</div>
       ) : (
-        <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+        <div className="table-responsive table-wrapper-glam">
+          <table className="table table-hover table-glam">
             <thead>
-              <tr className="text-muted small">
+              <tr>
                 <th>RUN</th>
                 <th>Nombre completo</th>
                 <th>Correo</th>

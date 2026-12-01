@@ -33,7 +33,6 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Product[]>([]);
-  console.log('>>> CartProvider se está usando');
 
   const addToCart = (product: Product) => setCart((prev) => [...prev, product]);
   const removeFromCart = (index: number) =>

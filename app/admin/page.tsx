@@ -123,7 +123,7 @@ function AdminContent() {
 
         <button
           type="button"
-          className="btn btn-outline-secondary fw-semibold w-100 w-sm-auto"
+          className="btn btn-outline-secondary fw-semibold btn-responsive-auto"
           data-testid="admin-refresh-btn"
           disabled={cargando}
           onClick={() => void cargarTodo()}

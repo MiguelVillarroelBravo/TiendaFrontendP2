@@ -54,15 +54,10 @@ export default function ProductoPage({ params }: { params: Promise<{ id: string 
     <div className="container my-3 my-md-4">
       <div className="row justify-content-center">
         <div className="col-12 col-sm-11 col-md-9 col-lg-7">
-          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div className="mb-3">
             <Link href="/" className="btn btn-outline-secondary btn-sm fw-semibold">
               ← Volver al catálogo
             </Link>
-            {product && (
-              <span className="badge badge-gold">
-                {product.category || 'Catálogo'}
-              </span>
-            )}
           </div>
 
           {cargando ? (
@@ -111,9 +106,7 @@ export default function ProductoPage({ params }: { params: Promise<{ id: string 
               </div>
             </div>
           ) : product ? (
-            <div className="rounded-4 bg-white shadow-glam overflow-hidden">
-              <ProductDetail product={product} onAddToCart={addToCart} />
-            </div>
+            <ProductDetail product={product} onAddToCart={addToCart} />
           ) : null}
         </div>
       </div>
