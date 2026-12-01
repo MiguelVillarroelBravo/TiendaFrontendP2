@@ -51,15 +51,22 @@ export default function ProductoPage({ params }: { params: Promise<{ id: string 
   }, [cargarProducto]);
 
   return (
-    <div className="container my-4">
+    <div className="container my-3 my-md-4">
       <div className="row justify-content-center">
-        <div className="col-12 col-md-8 col-lg-6">
-          <Link href="/" className="btn btn-outline-secondary btn-sm mb-3">
-            ← Volver
-          </Link>
+        <div className="col-12 col-sm-11 col-md-9 col-lg-7">
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <Link href="/" className="btn btn-outline-secondary btn-sm fw-semibold">
+              ← Volver al catálogo
+            </Link>
+            {product && (
+              <span className="badge badge-gold">
+                {product.category || 'Catálogo'}
+              </span>
+            )}
+          </div>
 
           {cargando ? (
-            <div className="p-5 rounded-4 bg-white shadow-glam text-center">
+            <div className="p-4 p-md-5 rounded-4 bg-white shadow-glam text-center">
               <div
                 className="spinner-border mb-3"
                 role="status"
@@ -80,24 +87,33 @@ export default function ProductoPage({ params }: { params: Promise<{ id: string 
               <p className="text-muted mb-4">
                 El producto solicitado no existe o ya no se encuentra disponible.
               </p>
-              <Link href="/" className="btn btn-glam px-4">
+              <Link href="/" className="btn btn-glam px-4 py-2">
                 Volver a la tienda
               </Link>
             </div>
           ) : error ? (
-            <div className="alert alert-danger rounded-4 p-4" role="alert">
-              <h5 className="alert-heading fw-bold">Error de conexión</h5>
-              <p className="mb-3">{error}</p>
-              <button
-                type="button"
-                className="btn btn-outline-danger btn-sm fw-semibold"
-                onClick={() => void cargarProducto()}
-              >
-                Reintentar
-              </button>
+            <div className="p-4 rounded-4 bg-white shadow-glam">
+              <div className="alert alert-danger rounded-3 mb-3" role="alert">
+                <h5 className="alert-heading fw-bold">Error de conexión</h5>
+                <p className="mb-0">{error}</p>
+              </div>
+              <div className="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn btn-glam btn-sm px-4 py-2"
+                  onClick={() => void cargarProducto()}
+                >
+                  Reintentar
+                </button>
+                <Link href="/" className="btn btn-outline-secondary btn-sm px-3 py-2">
+                  Ir al inicio
+                </Link>
+              </div>
             </div>
           ) : product ? (
-            <ProductDetail product={product} onAddToCart={addToCart} />
+            <div className="rounded-4 bg-white shadow-glam overflow-hidden">
+              <ProductDetail product={product} onAddToCart={addToCart} />
+            </div>
           ) : null}
         </div>
       </div>
