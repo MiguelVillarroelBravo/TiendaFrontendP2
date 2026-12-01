@@ -110,7 +110,7 @@ function AdminContent() {
 
   return (
     <div className="container my-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div className="panel-header-glam d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
           <span className="badge badge-gold mb-2">Administración</span>
           <h1 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
@@ -123,7 +123,7 @@ function AdminContent() {
 
         <button
           type="button"
-          className="btn btn-outline-secondary fw-semibold"
+          className="btn btn-outline-secondary fw-semibold w-100 w-sm-auto"
           data-testid="admin-refresh-btn"
           disabled={cargando}
           onClick={() => void cargarTodo()}
@@ -145,7 +145,7 @@ function AdminContent() {
             role="tab"
             aria-selected={tabActiva === tab.id}
             data-testid={`admin-tab-${tab.id}`}
-            className={`btn px-4 py-2 ${
+            className={`btn px-3 px-sm-4 py-2 ${
               tabActiva === tab.id ? 'btn-glam' : 'btn-outline-secondary fw-semibold'
             }`}
             onClick={() => setTabActiva(tab.id)}
@@ -187,32 +187,26 @@ function AdminContent() {
         <>
           {tabActiva === 'dashboard' && (
             <div data-testid="admin-seccion-dashboard">
-              <div className="row g-4 mb-4">
+              <div className="row g-3 g-md-4 mb-4">
                 <div className="col-12 col-sm-6 col-xl-3">
-                  <div
-                    className="p-4 rounded-4 bg-white shadow-glam h-100"
-                    data-testid="kpi-ordenes"
-                  >
+                  <div className="kpi-card-glam" data-testid="kpi-ordenes">
                     <p className="text-muted small fw-semibold mb-1">Total Órdenes</p>
                     <h2 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
                       {metricas.totalOrdenes}
                     </h2>
-                    <small className="text-success fw-semibold">
+                    <small className="text-success fw-semibold d-block">
                       Ventas netas: {formatearPrecioCLP(metricas.ventasNoCanceladas)}
                     </small>
                   </div>
                 </div>
 
                 <div className="col-12 col-sm-6 col-xl-3">
-                  <div
-                    className="p-4 rounded-4 bg-white shadow-glam h-100"
-                    data-testid="kpi-productos"
-                  >
+                  <div className="kpi-card-glam" data-testid="kpi-productos">
                     <p className="text-muted small fw-semibold mb-1">Total Productos</p>
                     <h2 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
                       {metricas.totalProductos}
                     </h2>
-                    <small className="text-muted">
+                    <small className="text-muted d-block">
                       Stock bajo (≤5): <strong>{metricas.productosStockBajo}</strong> · Agotados:{' '}
                       <strong>{metricas.productosAgotados}</strong>
                     </small>
@@ -220,30 +214,24 @@ function AdminContent() {
                 </div>
 
                 <div className="col-12 col-sm-6 col-xl-3">
-                  <div
-                    className="p-4 rounded-4 bg-white shadow-glam h-100"
-                    data-testid="kpi-categorias"
-                  >
+                  <div className="kpi-card-glam" data-testid="kpi-categorias">
                     <p className="text-muted small fw-semibold mb-1">Categorías Activas</p>
                     <h2 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
                       {metricas.categoriasActivas}
                     </h2>
-                    <small className="text-muted">
+                    <small className="text-muted d-block">
                       de {metricas.totalCategorias} registradas
                     </small>
                   </div>
                 </div>
 
                 <div className="col-12 col-sm-6 col-xl-3">
-                  <div
-                    className="p-4 rounded-4 bg-white shadow-glam h-100"
-                    data-testid="kpi-usuarios"
-                  >
+                  <div className="kpi-card-glam" data-testid="kpi-usuarios">
                     <p className="text-muted small fw-semibold mb-1">Usuarios Registrados</p>
                     <h2 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
                       {metricas.totalUsuarios}
                     </h2>
-                    <small className="text-muted">
+                    <small className="text-muted d-block">
                       Activos: <strong>{metricas.usuariosActivos}</strong>
                     </small>
                   </div>
@@ -253,7 +241,7 @@ function AdminContent() {
               <h4 className="fw-bold mb-3" style={{ color: '#2c2c2c' }}>
                 Accesos directos de gestión
               </h4>
-              <div className="row g-4">
+              <div className="row g-3 g-md-4">
                 <div className="col-12 col-md-6 col-xl-3">
                   <div className="p-4 rounded-4 bg-white shadow-glam h-100 d-flex flex-column justify-content-between">
                     <div>
@@ -266,7 +254,7 @@ function AdminContent() {
                     </div>
                     <button
                       type="button"
-                      className="btn btn-glam btn-sm align-self-start px-3"
+                      className="btn btn-glam btn-sm align-self-start px-3 mt-2"
                       onClick={() => setTabActiva('ordenes')}
                     >
                       Gestionar órdenes
@@ -286,7 +274,7 @@ function AdminContent() {
                     </div>
                     <button
                       type="button"
-                      className="btn btn-glam btn-sm align-self-start px-3"
+                      className="btn btn-glam btn-sm align-self-start px-3 mt-2"
                       onClick={() => setTabActiva('productos')}
                     >
                       Gestionar productos
@@ -306,7 +294,7 @@ function AdminContent() {
                     </div>
                     <button
                       type="button"
-                      className="btn btn-glam btn-sm align-self-start px-3"
+                      className="btn btn-glam btn-sm align-self-start px-3 mt-2"
                       onClick={() => setTabActiva('categorias')}
                     >
                       Gestionar categorías
@@ -326,7 +314,7 @@ function AdminContent() {
                     </div>
                     <button
                       type="button"
-                      className="btn btn-glam btn-sm align-self-start px-3"
+                      className="btn btn-glam btn-sm align-self-start px-3 mt-2"
                       onClick={() => setTabActiva('usuarios')}
                     >
                       Gestionar usuarios
