@@ -145,7 +145,15 @@ export default function Checkout() {
                 </span>
               </div>
 
-              <div className="d-flex flex-column flex-sm-row gap-2">
+              <div className="d-flex flex-column flex-sm-row gap-2 no-print">
+                <button
+                  type="button"
+                  className="btn btn-outline-primary flex-fill py-2"
+                  style={{ borderRadius: '25px' }}
+                  onClick={() => window.print()}
+                >
+                  Imprimir boleta (PDF)
+                </button>
                 <Link
                   href="/mis-pedidos"
                   className="btn btn-glam flex-fill py-2"

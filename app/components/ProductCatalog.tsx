@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Product } from '../context/CartContext';
+import { obtenerImagenProducto } from '../utils/mappers';
 
 interface ProductCatalogProps {
   products: Product[];
@@ -28,6 +31,22 @@ export default function ProductCatalog({
             <div key={product.id} className="col-md-4">
               <div className="p-3 product-card-glam shadow-glam d-flex flex-column justify-content-between h-100">
                 <div>
+                  <Link href={`/producto/${product.id}`} className="d-block mb-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={obtenerImagenProducto(product)}
+                      alt={product.name}
+                      className="w-100 rounded-3"
+                      loading="lazy"
+                      style={{ height: '165px', objectFit: 'cover', backgroundColor: '#fff9fa' }}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.src.endsWith('/images/cat-default.svg')) {
+                          img.src = '/images/cat-default.svg';
+                        }
+                      }}
+                    />
+                  </Link>
                   <span className="badge badge-gold mb-2">{product.category}</span>
                   <Link href={`/producto/${product.id}`} className="text-decoration-none text-dark">
                     <h5 className="fw-bold fs-6 mt-1 mb-1">{product.name}</h5>

@@ -76,18 +76,55 @@ export default function CheckoutForm({
       <div className="row g-3 mb-4">
         <div className="col-12 col-md-6">
           <label htmlFor="nombre" className="form-label">Nombre *</label>
-          <input id="nombre" name="nombre" className={clase('nombre')} value={valores.nombre} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
+          <input
+            id="nombre"
+            name="nombre"
+            type="text"
+            autoComplete="given-name"
+            placeholder="Ej: Camila"
+            className={clase('nombre')}
+            value={valores.nombre}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+          />
           <div className="invalid-feedback">{errores.nombre}</div>
         </div>
         <div className="col-12 col-md-6">
           <label htmlFor="apellidos" className="form-label">Apellidos *</label>
-          <input id="apellidos" name="apellidos" className={clase('apellidos')} value={valores.apellidos} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
+          <input
+            id="apellidos"
+            name="apellidos"
+            type="text"
+            autoComplete="family-name"
+            placeholder="Ej: Soto Pérez"
+            className={clase('apellidos')}
+            value={valores.apellidos}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+          />
           <div className="invalid-feedback">{errores.apellidos}</div>
         </div>
         <div className="col-12">
           <label htmlFor="correo" className="form-label">Correo *</label>
-          <input id="correo" name="correo" type="email" className={clase('correo')} value={valores.correo} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            autoComplete="email"
+            placeholder="tu@correo.cl"
+            aria-describedby="checkout-correo-ayuda"
+            className={clase('correo')}
+            value={valores.correo}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+          />
           <div className="invalid-feedback">{errores.correo}</div>
+          <div id="checkout-correo-ayuda" className="form-text">
+            Asociaremos tu boleta electrónica a este correo.
+          </div>
         </div>
       </div>
 
@@ -95,16 +132,46 @@ export default function CheckoutForm({
       <div className="row g-3 mb-4">
         <div className="col-12 col-md-8">
           <label htmlFor="calle" className="form-label">Calle *</label>
-          <input id="calle" name="calle" className={clase('calle')} value={valores.calle} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting} />
+          <input
+            id="calle"
+            name="calle"
+            type="text"
+            autoComplete="street-address"
+            placeholder="Ej: Av. Providencia 1234"
+            className={clase('calle')}
+            value={valores.calle}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+          />
           <div className="invalid-feedback">{errores.calle}</div>
         </div>
         <div className="col-12 col-md-4">
           <label htmlFor="departamento" className="form-label">Departamento (opcional)</label>
-          <input id="departamento" name="departamento" placeholder="Ej: 603" className="form-control" value={valores.departamento} onChange={handleChange} disabled={isSubmitting} />
+          <input
+            id="departamento"
+            name="departamento"
+            type="text"
+            autoComplete="address-line2"
+            placeholder="Ej: 603"
+            className="form-control"
+            value={valores.departamento}
+            onChange={handleChange}
+            disabled={isSubmitting}
+          />
         </div>
         <div className="col-12 col-md-6">
           <label htmlFor="region" className="form-label">Región *</label>
-          <select id="region" name="region" className={clase('region', 'form-select')} value={valores.region} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting}>
+          <select
+            id="region"
+            name="region"
+            autoComplete="address-level1"
+            className={clase('region', 'form-select')}
+            value={valores.region}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting}
+          >
             <option value="">Selecciona...</option>
             {Object.keys(REGIONES).map((r) => (
               <option key={r} value={r}>{r}</option>
@@ -114,7 +181,16 @@ export default function CheckoutForm({
         </div>
         <div className="col-12 col-md-6">
           <label htmlFor="comuna" className="form-label">Comuna *</label>
-          <select id="comuna" name="comuna" className={clase('comuna', 'form-select')} value={valores.comuna} onChange={handleChange} onBlur={handleBlur} disabled={isSubmitting || !valores.region}>
+          <select
+            id="comuna"
+            name="comuna"
+            autoComplete="address-level2"
+            className={clase('comuna', 'form-select')}
+            value={valores.comuna}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            disabled={isSubmitting || !valores.region}
+          >
             <option value="">Selecciona...</option>
             {(REGIONES[valores.region] ?? []).map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -124,7 +200,20 @@ export default function CheckoutForm({
         </div>
         <div className="col-12">
           <label htmlFor="indicaciones" className="form-label">Indicaciones para la entrega (opcional)</label>
-          <textarea id="indicaciones" name="indicaciones" rows={3} className="form-control" value={valores.indicaciones} onChange={handleChange} disabled={isSubmitting} />
+          <textarea
+            id="indicaciones"
+            name="indicaciones"
+            rows={3}
+            placeholder="Ej: Dejar en conserjería o llamar al llegar"
+            aria-describedby="checkout-indicaciones-ayuda"
+            className="form-control"
+            value={valores.indicaciones}
+            onChange={handleChange}
+            disabled={isSubmitting}
+          />
+          <div id="checkout-indicaciones-ayuda" className="form-text">
+            Opcional: agrega referencias útiles para facilitar el despacho.
+          </div>
         </div>
       </div>
 

@@ -74,16 +74,16 @@ export default function Blog() {
 
   return (
     <div className="container my-4">
-      <div className="text-center mb-4">
-        <h1 className="fw-bold" style={{ color: '#c2185b' }}>
+      <section className="text-center mb-4" aria-labelledby="blog-titulo">
+        <h1 id="blog-titulo" className="fw-bold" style={{ color: '#c2185b' }}>
           Blog Norbert Makeup
         </h1>
         <p className="text-muted mb-0">
           Consejos, tendencias y guías para sacarle el máximo partido a tu maquillaje
         </p>
-      </div>
+      </section>
 
-      <div className="row g-4 mb-5">
+      <section className="row g-4 mb-5" aria-label="Artículos del blog">
         {ARTICULOS.map((articulo) => {
           const expandido = abierto === articulo.id;
           return (
@@ -120,9 +120,9 @@ export default function Blog() {
             </div>
           );
         })}
-      </div>
+      </section>
 
-      <div className="p-4 rounded-4 bg-white shadow-glam text-center">
+      <section className="p-4 rounded-4 bg-white shadow-glam text-center" aria-label="Ir al catálogo">
         <h5 className="fw-bold mb-2" style={{ color: '#c2185b' }}>
           ¿Te gustó lo que leíste?
         </h5>
@@ -132,7 +132,7 @@ export default function Blog() {
         <Link href="/categorias" className="btn btn-glam px-4">
           Ir al catálogo
         </Link>
-      </div>
+      </section>
     </div>
   );
 }

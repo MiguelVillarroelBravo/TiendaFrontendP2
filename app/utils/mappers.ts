@@ -119,3 +119,41 @@ export function formatearFechaCL(fechaIso: string): string {
     timeStyle: 'short',
   });
 }
+
+/**
+ * Retorna la URL de imagen de un producto, priorizando imagenUrl externa si viene definida
+ * y usando una ilustración SVG local según la categoría como fallback.
+ */
+export function obtenerImagenProducto(product: {
+  imagenUrl?: string | null;
+  category?: string;
+}): string {
+  const urlPersonalizada = product.imagenUrl?.trim();
+  if (urlPersonalizada) {
+    return urlPersonalizada;
+  }
+
+  const categoriaNormalizada = (product.category ?? '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  if (categoriaNormalizada.includes('rostro')) {
+    return '/images/cat-rostro.svg';
+  }
+  if (categoriaNormalizada.includes('labio')) {
+    return '/images/cat-labios.svg';
+  }
+  if (categoriaNormalizada.includes('ojo')) {
+    return '/images/cat-ojos.svg';
+  }
+  if (categoriaNormalizada.includes('accesorio')) {
+    return '/images/cat-accesorios.svg';
+  }
+  if (categoriaNormalizada.includes('ceja')) {
+    return '/images/cat-cejas.svg';
+  }
+
+  return '/images/cat-default.svg';
+}

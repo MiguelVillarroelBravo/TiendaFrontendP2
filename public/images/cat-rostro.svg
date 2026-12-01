@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Categoría Rostro Norbert Makeup">
+  <defs>
+    <linearGradient id="bgRostro" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff5f8"/>
+      <stop offset="100%" stop-color="#fce4ec"/>
+    </linearGradient>
+    <linearGradient id="bottleRostro" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d1bf"/>
+      <stop offset="100%" stop-color="#e3ad95"/>
+    </linearGradient>
+    <linearGradient id="goldRostro" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99b2e"/>
+      <stop offset="50%" stop-color="#ecd07a"/>
+      <stop offset="100%" stop-color="#b88920"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bgRostro)"/>
+  <circle cx="330" cy="48" r="56" fill="#f8bbd0" opacity="0.35"/>
+  <circle cx="68" cy="215" r="48" fill="#d4af37" opacity="0.16"/>
+  <!-- Foundation bottle -->
+  <rect x="148" y="42" width="44" height="28" rx="6" fill="#6d0b34"/>
+  <rect x="144" y="68" width="52" height="12" rx="3" fill="url(#goldRostro)"/>
+  <rect x="132" y="80" width="76" height="124" rx="14" fill="url(#bottleRostro)" stroke="#c2185b" stroke-width="2" stroke-opacity="0.25"/>
+  <rect x="142" y="106" width="56" height="58" rx="6" fill="#ffffff" opacity="0.92"/>
+  <text x="170" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#6d0b34">NORBERT</text>
+  <line x1="152" y1="140" x2="188" y2="140" stroke="#d4af37" stroke-width="1.5"/>
+  <text x="170" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="8.5" letter-spacing="1.5" fill="#c2185b">ROSTRO</text>
+  <!-- Compact powder -->
+  <circle cx="248" cy="168" r="36" fill="#6d0b34"/>
+  <circle cx="248" cy="168" r="30" fill="url(#goldRostro)"/>
+  <circle cx="248" cy="168" r="24" fill="#f0c8b4"/>
+  <!-- Sparkles -->
+  <path d="M98 72 L102 82 L112 86 L102 90 L98 100 L94 90 L84 86 L94 82 Z" fill="#d4af37"/>
+  <path d="M294 84 L297 91 L304 94 L297 97 L294 104 L291 97 L284 94 L291 91 Z" fill="#c2185b" opacity="0.65"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#6d0b34">ROSTRO · NORBERT MAKEUP</text>
+</svg>

@@ -99,6 +99,7 @@ export default function LoginPage() {
                   type="email"
                   autoComplete="email"
                   placeholder="tu@correo.cl"
+                  aria-describedby="login-correo-ayuda"
                   className={`form-control ${erroresCampo.correo ? 'is-invalid' : ''}`}
                   value={correo}
                   onChange={(e) => {
@@ -109,6 +110,9 @@ export default function LoginPage() {
                   }}
                   disabled={cargando}
                 />
+                <div id="login-correo-ayuda" className="form-text">
+                  Ingresa el correo electrónico registrado en tu cuenta.
+                </div>
                 {erroresCampo.correo && (
                   <div className="invalid-feedback">{erroresCampo.correo}</div>
                 )}
@@ -124,6 +128,7 @@ export default function LoginPage() {
                   type="password"
                   autoComplete="current-password"
                   placeholder="••••••••"
+                  aria-describedby="login-contrasena-ayuda"
                   className={`form-control ${erroresCampo.contrasena ? 'is-invalid' : ''}`}
                   value={contrasena}
                   onChange={(e) => {
@@ -134,6 +139,9 @@ export default function LoginPage() {
                   }}
                   disabled={cargando}
                 />
+                <div id="login-contrasena-ayuda" className="form-text">
+                  Tu contraseña distingue entre mayúsculas y minúsculas.
+                </div>
                 {erroresCampo.contrasena && (
                   <div className="invalid-feedback">{erroresCampo.contrasena}</div>
                 )}

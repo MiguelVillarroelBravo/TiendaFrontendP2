@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Categoría Accesorios Norbert Makeup">
+  <defs>
+    <linearGradient id="bgAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9fa"/>
+      <stop offset="100%" stop-color="#fce8ef"/>
+    </linearGradient>
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99b2e"/>
+      <stop offset="50%" stop-color="#f2dc91"/>
+      <stop offset="100%" stop-color="#b88920"/>
+    </linearGradient>
+    <linearGradient id="bristleAcc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6d0b34"/>
+      <stop offset="55%" stop-color="#c2185b"/>
+      <stop offset="100%" stop-color="#f8bbd0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bgAcc)"/>
+  <circle cx="96" cy="64" r="48" fill="#f8bbd0" opacity="0.35"/>
+  <circle cx="316" cy="184" r="54" fill="#d4af37" opacity="0.16"/>
+  <!-- Powder brush -->
+  <g transform="rotate(-14 168 128)">
+    <path d="M144 86 C136 52 152 34 168 34 C184 34 200 52 192 86 Z" fill="url(#bristleAcc)"/>
+    <rect x="150" y="84" width="36" height="26" rx="4" fill="url(#goldAcc)"/>
+    <rect x="158" y="110" width="20" height="92" rx="10" fill="#4a0823"/>
+  </g>
+  <!-- Beauty blender sponge -->
+  <path d="M248 112 C266 112 282 152 282 172 C282 192 267 204 248 204 C229 204 214 192 214 172 C214 152 230 112 248 112 Z" fill="#e91e63" opacity="0.88"/>
+  <ellipse cx="238" cy="154" rx="7" ry="15" fill="#ffffff" opacity="0.22" transform="rotate(14 238 154)"/>
+  <!-- Sparkles -->
+  <path d="M286 68 L289 76 L297 79 L289 82 L286 90 L283 82 L275 79 L283 76 Z" fill="#d4af37"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#6d0b34">ACCESORIOS · NORBERT MAKEUP</text>
+</svg>

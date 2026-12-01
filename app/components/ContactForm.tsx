@@ -60,12 +60,18 @@ export default function ContactForm({ onSubmitForm }: ContactFormProps) {
           id="nombre"
           name="nombre"
           type="text"
+          autoComplete="name"
+          placeholder="Ej: Camila Soto"
+          aria-describedby="contacto-nombre-ayuda"
           className={clase('nombre')}
           value={valores.nombre}
           onChange={handleChange}
           onBlur={handleBlur}
         />
         <div className="invalid-feedback">{errores.nombre}</div>
+        <div id="contacto-nombre-ayuda" className="form-text">
+          Ingresa tu nombre completo (mínimo 3 caracteres).
+        </div>
       </div>
 
       <div className="mb-3">
@@ -74,12 +80,18 @@ export default function ContactForm({ onSubmitForm }: ContactFormProps) {
           id="correo"
           name="correo"
           type="email"
+          autoComplete="email"
+          placeholder="tu@correo.cl"
+          aria-describedby="contacto-correo-ayuda"
           className={clase('correo')}
           value={valores.correo}
           onChange={handleChange}
           onBlur={handleBlur}
         />
         <div className="invalid-feedback">{errores.correo}</div>
+        <div id="contacto-correo-ayuda" className="form-text">
+          Usaremos este correo únicamente para responder tu consulta.
+        </div>
       </div>
 
       <div className="mb-3">
@@ -88,12 +100,18 @@ export default function ContactForm({ onSubmitForm }: ContactFormProps) {
           id="mensaje"
           name="mensaje"
           rows={4}
+          autoComplete="off"
+          placeholder="Cuéntanos en qué producto o pedido podemos ayudarte..."
+          aria-describedby="contacto-mensaje-ayuda"
           className={clase('mensaje')}
           value={valores.mensaje}
           onChange={handleChange}
           onBlur={handleBlur}
         />
         <div className="invalid-feedback">{errores.mensaje}</div>
+        <div id="contacto-mensaje-ayuda" className="form-text">
+          Escribe al menos 10 caracteres con los detalles de tu consulta.
+        </div>
       </div>
 
       <button type="submit" className="btn btn-glam w-100 py-2" style={{ borderRadius: '25px' }}>

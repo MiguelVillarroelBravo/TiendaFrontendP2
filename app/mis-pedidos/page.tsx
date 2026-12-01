@@ -49,7 +49,7 @@ function MisPedidosContent() {
             Consulta el historial y el detalle de todas tus boletas emitidas.
           </p>
         </div>
-        <Link href="/" className="btn btn-outline-secondary btn-sm">
+        <Link href="/" className="btn btn-outline-secondary btn-sm no-print">
           ← Seguir comprando
         </Link>
       </div>
@@ -103,13 +103,20 @@ function MisPedidosContent() {
                     Emitida el {formatearFechaCL(boleta.fechaEmision)}
                   </small>
                 </div>
-                <div className="d-flex align-items-center gap-3">
+                <div className="d-flex flex-wrap align-items-center gap-2">
                   <span className={`badge ${claseBadgeEstado(boleta.estado)} px-3 py-2`}>
                     {boleta.estado}
                   </span>
                   <span className="fw-bold fs-5" style={{ color: '#c2185b' }}>
                     {formatearPrecioCLP(boleta.total)}
                   </span>
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary btn-sm no-print"
+                    onClick={() => window.print()}
+                  >
+                    Imprimir boleta (PDF)
+                  </button>
                 </div>
               </div>
 

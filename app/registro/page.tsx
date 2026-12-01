@@ -136,6 +136,7 @@ export default function RegistroPage() {
                     name="nombre"
                     type="text"
                     autoComplete="given-name"
+                    placeholder="Ej: Camila"
                     className={`form-control ${erroresCampo.nombre ? 'is-invalid' : ''}`}
                     value={valores.nombre}
                     onChange={handleChange}
@@ -155,6 +156,7 @@ export default function RegistroPage() {
                     name="apellido"
                     type="text"
                     autoComplete="family-name"
+                    placeholder="Ej: Soto"
                     className={`form-control ${erroresCampo.apellido ? 'is-invalid' : ''}`}
                     value={valores.apellido}
                     onChange={handleChange}
@@ -176,11 +178,15 @@ export default function RegistroPage() {
                   type="email"
                   autoComplete="email"
                   placeholder="tu@correo.cl"
+                  aria-describedby="registro-correo-ayuda"
                   className={`form-control ${erroresCampo.correo ? 'is-invalid' : ''}`}
                   value={valores.correo}
                   onChange={handleChange}
                   disabled={cargando}
                 />
+                <div id="registro-correo-ayuda" className="form-text">
+                  Usaremos este correo para iniciar sesión y enviarte tus boletas.
+                </div>
                 {erroresCampo.correo && (
                   <div className="invalid-feedback">{erroresCampo.correo}</div>
                 )}
@@ -196,11 +202,15 @@ export default function RegistroPage() {
                   type="password"
                   autoComplete="new-password"
                   placeholder="Mínimo 6 caracteres"
+                  aria-describedby="registro-contrasena-ayuda"
                   className={`form-control ${erroresCampo.contrasena ? 'is-invalid' : ''}`}
                   value={valores.contrasena}
                   onChange={handleChange}
                   disabled={cargando}
                 />
+                <div id="registro-contrasena-ayuda" className="form-text">
+                  Debe tener al menos 6 caracteres.
+                </div>
                 {erroresCampo.contrasena && (
                   <div className="invalid-feedback">{erroresCampo.contrasena}</div>
                 )}
@@ -215,12 +225,17 @@ export default function RegistroPage() {
                     id="run"
                     name="run"
                     type="text"
+                    autoComplete="off"
                     placeholder="12.345.678-9"
+                    aria-describedby="registro-run-ayuda"
                     className={`form-control ${erroresCampo.run ? 'is-invalid' : ''}`}
                     value={valores.run}
                     onChange={handleChange}
                     disabled={cargando}
                   />
+                  <div id="registro-run-ayuda" className="form-text">
+                    Formato sugerido: 12.345.678-9.
+                  </div>
                   {erroresCampo.run && (
                     <div className="invalid-feedback">{erroresCampo.run}</div>
                   )}
@@ -236,11 +251,15 @@ export default function RegistroPage() {
                     type="text"
                     autoComplete="street-address"
                     placeholder="Av. Providencia 1234"
+                    aria-describedby="registro-direccion-ayuda"
                     className={`form-control ${erroresCampo.direccion ? 'is-invalid' : ''}`}
                     value={valores.direccion}
                     onChange={handleChange}
                     disabled={cargando}
                   />
+                  <div id="registro-direccion-ayuda" className="form-text">
+                    Se precargará automáticamente en tus compras.
+                  </div>
                   {erroresCampo.direccion && (
                     <div className="invalid-feedback">{erroresCampo.direccion}</div>
                   )}

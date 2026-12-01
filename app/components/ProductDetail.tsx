@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Product } from '../context/CartContext';
+import { obtenerImagenProducto } from '../utils/mappers';
 
 interface ProductDetailProps {
   product: Product;
@@ -25,17 +26,22 @@ export default function ProductDetail({ product, onAddToCart }: ProductDetailPro
         )}
       </div>
 
-      {product.imagenUrl && (
-        <div className="mb-3 text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={product.imagenUrl}
-            alt={product.name}
-            className="img-fluid rounded-3"
-            style={{ maxHeight: '280px', objectFit: 'cover' }}
-          />
-        </div>
-      )}
+      <div className="mb-3 text-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={obtenerImagenProducto(product)}
+          alt={product.name}
+          className="img-fluid rounded-3"
+          loading="lazy"
+          style={{ maxHeight: '280px', objectFit: 'cover', backgroundColor: '#fff9fa' }}
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (!img.src.endsWith('/images/cat-default.svg')) {
+              img.src = '/images/cat-default.svg';
+            }
+          }}
+        />
+      </div>
 
       <h2 className="fw-bold">{product.name}</h2>
 

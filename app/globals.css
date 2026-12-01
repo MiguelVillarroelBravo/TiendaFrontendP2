@@ -175,3 +175,20 @@ body {
     font-size: 0.84rem;
   }
 }
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .shadow-glam {
+    box-shadow: none !important;
+    border: 1px solid #dee2e6 !important;
+  }
+}

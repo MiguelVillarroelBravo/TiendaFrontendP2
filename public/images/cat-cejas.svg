@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Categoría Cejas Norbert Makeup">
+  <defs>
+    <linearGradient id="bgCejas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8fa"/>
+      <stop offset="100%" stop-color="#f7dce6"/>
+    </linearGradient>
+    <linearGradient id="goldCejas" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99b2e"/>
+      <stop offset="50%" stop-color="#f2dc91"/>
+      <stop offset="100%" stop-color="#b88920"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bgCejas)"/>
+  <circle cx="320" cy="54" r="50" fill="#f8bbd0" opacity="0.35"/>
+  <circle cx="82" cy="198" r="46" fill="#d4af37" opacity="0.16"/>
+  <!-- Stylized brow arch -->
+  <path d="M116 106 Q196 58 286 96 Q216 86 116 106 Z" fill="#4a0823"/>
+  <path d="M126 116 Q198 80 278 106" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Brow pencil + spoolie -->
+  <g transform="translate(0, 12)">
+    <polygon points="104,154 128,146 128,162" fill="#e7c3a8"/>
+    <polygon points="104,154 113,151 113,157" fill="#4a0823"/>
+    <rect x="128" y="146" width="126" height="16" rx="3" fill="#6d0b34"/>
+    <rect x="248" y="146" width="16" height="16" fill="url(#goldCejas)"/>
+    <!-- Spoolie tip -->
+    <line x1="264" y1="154" x2="298" y2="154" stroke="#4a0823" stroke-width="2.5"/>
+    <line x1="270" y1="146" x2="270" y2="162" stroke="#4a0823" stroke-width="2"/>
+    <line x1="276" y1="144" x2="276" y2="164" stroke="#4a0823" stroke-width="2"/>
+    <line x1="282" y1="144" x2="282" y2="164" stroke="#4a0823" stroke-width="2"/>
+    <line x1="288" y1="145" x2="288" y2="163" stroke="#4a0823" stroke-width="2"/>
+    <line x1="294" y1="147" x2="294" y2="161" stroke="#4a0823" stroke-width="2"/>
+  </g>
+  <path d="M96 64 L99 72 L107 75 L99 78 L96 86 L93 78 L85 75 L93 72 Z" fill="#d4af37"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#6d0b34">CEJAS · NORBERT MAKEUP</text>
+</svg>

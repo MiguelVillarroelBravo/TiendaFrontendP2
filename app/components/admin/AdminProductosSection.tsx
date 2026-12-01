@@ -45,6 +45,7 @@ export default function AdminProductosSection({
   onReloadProductos,
 }: AdminProductosSectionProps) {
   const [busqueda, setBusqueda] = useState('');
+  const [soloStockCritico, setSoloStockCritico] = useState(false);
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [editandoId, setEditandoId] = useState<number | null>(null);
   const [form, setForm] = useState<ProductoFormState>(FORM_INICIAL);
@@ -55,17 +56,24 @@ export default function AdminProductosSection({
   const [mensajeExito, setMensajeExito] = useState<string | null>(null);
   const [mensajeError, setMensajeError] = useState<string | null>(null);
 
+  const cantidadStockCritico = useMemo(() => {
+    return productos.filter((p) => p.activo && p.stock <= 5).length;
+  }, [productos]);
+
   const productosFiltrados = useMemo(() => {
     const termino = busqueda.trim().toLowerCase();
-    if (!termino) return productos;
     return productos.filter((p) => {
+      if (soloStockCritico && !(p.activo && p.stock <= 5)) {
+        return false;
+      }
+      if (!termino) return true;
       return (
         p.nombre.toLowerCase().includes(termino) ||
         (p.marca ?? '').toLowerCase().includes(termino) ||
         (p.categoriaNombre ?? '').toLowerCase().includes(termino)
       );
     });
-  }, [productos, busqueda]);
+  }, [productos, busqueda, soloStockCritico]);
 
   const abrirNuevoProducto = () => {
     setEditandoId(null);
@@ -373,7 +381,7 @@ export default function AdminProductosSection({
         </form>
       )}
 
-      <div className="mb-3">
+      <div className="d-flex flex-column flex-md-row gap-2 mb-3">
         <input
           type="search"
           className="form-control"
@@ -382,10 +390,25 @@ export default function AdminProductosSection({
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
+        <button
+          type="button"
+          className={`btn text-nowrap ${
+            soloStockCritico ? 'btn-warning fw-semibold' : 'btn-outline-warning text-dark'
+          }`}
+          aria-pressed={soloStockCritico}
+          data-testid="admin-filtro-stock-critico"
+          onClick={() => setSoloStockCritico((prev) => !prev)}
+        >
+          Stock crítico (≤ 5) ({cantidadStockCritico})
+        </button>
       </div>
 
       {productosFiltrados.length === 0 ? (
-        <div className="text-center py-4 text-muted">No hay productos registrados.</div>
+        <div className="text-center py-4 text-muted">
+          {soloStockCritico
+            ? 'No hay productos activos con stock crítico (≤ 5).'
+            : 'No hay productos registrados.'}
+        </div>
       ) : (
         <div className="table-responsive table-wrapper-glam">
           <table className="table table-hover table-glam">

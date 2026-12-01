@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Categoría Labios Norbert Makeup">
+  <defs>
+    <linearGradient id="bgLabios" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4f7"/>
+      <stop offset="100%" stop-color="#f8bbd0"/>
+    </linearGradient>
+    <linearGradient id="lipBullet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e91e63"/>
+      <stop offset="100%" stop-color="#880e4f"/>
+    </linearGradient>
+    <linearGradient id="goldLabios" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99b2e"/>
+      <stop offset="50%" stop-color="#f2dc91"/>
+      <stop offset="100%" stop-color="#b88920"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bgLabios)"/>
+  <circle cx="84" cy="54" r="52" fill="#ffffff" opacity="0.45"/>
+  <circle cx="322" cy="196" r="58" fill="#c2185b" opacity="0.1"/>
+  <!-- Lipstick -->
+  <path d="M180 86 L180 48 Q192 32 220 56 L220 86 Z" fill="url(#lipBullet)"/>
+  <ellipse cx="201" cy="52" rx="8" ry="4" fill="#ff80ab" opacity="0.45" transform="rotate(24 201 52)"/>
+  <rect x="174" y="86" width="52" height="36" rx="4" fill="url(#goldLabios)"/>
+  <rect x="170" y="122" width="60" height="82" rx="8" fill="#4a0823"/>
+  <rect x="170" y="152" width="60" height="8" fill="url(#goldLabios)"/>
+  <text x="200" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="9" letter-spacing="1.5" fill="#f8bbd0">NORBERT</text>
+  <!-- Sparkles -->
+  <path d="M126 92 L130 102 L140 106 L130 110 L126 120 L122 110 L112 106 L122 102 Z" fill="#d4af37"/>
+  <path d="M276 64 L279 72 L287 75 L279 78 L276 86 L273 78 L265 75 L273 72 Z" fill="#c2185b" opacity="0.7"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="2.5" fill="#6d0b34">LABIOS · NORBERT MAKEUP</text>
+</svg>

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import { CartProvider } from "./context/CartContext";
 import { AuthProvider } from "./context/AuthContext";
 
@@ -29,11 +30,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-vh-100 d-flex flex-column">
         <AuthProvider>
           <CartProvider>
-            <Navbar />
-            <Suspense fallback={null}>{children}</Suspense>
+            <header>
+              <Navbar />
+            </header>
+            <main className="flex-grow-1">
+              <Suspense fallback={null}>{children}</Suspense>
+            </main>
+            <Footer />
           </CartProvider>
         </AuthProvider>
       </body>

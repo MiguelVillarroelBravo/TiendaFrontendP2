@@ -1,5 +1,8 @@
 import Link from 'next/link';
 
+// Reemplaza esta URL por el enlace embed de YouTube de tu preferencia (formato https://www.youtube.com/embed/VIDEO_ID)
+const VIDEO_EMBED_URL = 'https://www.youtube.com/embed/M7lc1UVf-VE';
+
 const VALORES = [
   {
     titulo: 'Calidad',
@@ -34,20 +37,20 @@ const CATEGORIAS = [
 export default function Nosotros() {
   return (
     <div className="container my-4">
-      <div className="text-center mb-5">
+      <section className="text-center mb-5" aria-labelledby="nosotros-titulo">
         <span className="badge badge-gold mb-3">Sobre nosotros</span>
-        <h1 className="fw-bold" style={{ color: '#c2185b' }}>
+        <h1 id="nosotros-titulo" className="fw-bold" style={{ color: '#c2185b' }}>
           Norbert Makeup
         </h1>
         <p className="lead text-muted mx-auto" style={{ maxWidth: '720px' }}>
           Maquillaje pensado para resaltar tu belleza natural, con productos de calidad y una
           experiencia de compra simple desde cualquier dispositivo.
         </p>
-      </div>
+      </section>
 
-      <div className="row g-4 mb-5">
+      <section className="row g-4 mb-5" aria-label="Historia, misión y visión">
         <div className="col-12 col-lg-6">
-          <div className="p-4 rounded-4 bg-white shadow-glam h-100">
+          <article className="p-4 rounded-4 bg-white shadow-glam h-100">
             <h3 className="fw-bold mb-3" style={{ color: '#c2185b' }}>
               Nuestra historia
             </h3>
@@ -61,12 +64,12 @@ export default function Nosotros() {
               Hoy reunimos en un solo lugar productos para rostro, labios, ojos, cejas y accesorios,
               y seguimos creciendo junto a nuestra comunidad de clientas y clientes.
             </p>
-          </div>
+          </article>
         </div>
         <div className="col-12 col-lg-6">
           <div className="row g-4 h-100">
             <div className="col-12">
-              <div className="p-4 rounded-4 bg-white shadow-glam h-100">
+              <article className="p-4 rounded-4 bg-white shadow-glam h-100">
                 <h4 className="fw-bold mb-2" style={{ color: '#c2185b' }}>
                   Misión
                 </h4>
@@ -74,10 +77,10 @@ export default function Nosotros() {
                   Ofrecer maquillaje de calidad a precios accesibles, con una atención cercana que
                   ayude a cada persona a sentirse segura y cómoda con su estilo.
                 </p>
-              </div>
+              </article>
             </div>
             <div className="col-12">
-              <div className="p-4 rounded-4 bg-white shadow-glam h-100">
+              <article className="p-4 rounded-4 bg-white shadow-glam h-100">
                 <h4 className="fw-bold mb-2" style={{ color: '#c2185b' }}>
                   Visión
                 </h4>
@@ -85,41 +88,65 @@ export default function Nosotros() {
                   Ser la tienda de maquillaje online preferida por quienes buscan variedad,
                   confianza y una experiencia de compra sin complicaciones.
                 </p>
-              </div>
+              </article>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <h3 className="fw-bold text-center mb-4" style={{ color: '#c2185b' }}>
-        Nuestros valores
-      </h3>
-      <div className="row g-4 mb-5">
-        {VALORES.map((valor) => (
-          <div key={valor.titulo} className="col-12 col-sm-6 col-lg-3">
-            <div className="p-4 product-card-glam shadow-glam h-100">
-              <h5 className="fw-bold mb-2">{valor.titulo}</h5>
-              <p className="text-muted small mb-0">{valor.texto}</p>
-            </div>
+      <section className="mb-5" aria-labelledby="universo-video-titulo">
+        <div className="p-4 rounded-4 bg-white shadow-glam">
+          <h3 id="universo-video-titulo" className="fw-bold text-center mb-2" style={{ color: '#c2185b' }}>
+            Conoce el universo Norbert Makeup
+          </h3>
+          <p className="text-muted text-center small mb-4">
+            Descubre nuestra inspiración, tonos esenciales y la experiencia de maquillaje pensada para ti.
+          </p>
+          <div className="ratio ratio-16x9 rounded-3 overflow-hidden mx-auto" style={{ maxWidth: '820px' }}>
+            <iframe
+              src={VIDEO_EMBED_URL}
+              title="Presentación Norbert Makeup"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
-        ))}
-      </div>
+        </div>
+      </section>
 
-      <h3 className="fw-bold text-center mb-4" style={{ color: '#c2185b' }}>
-        Qué encontrarás en la tienda
-      </h3>
-      <div className="row g-3 mb-5">
-        {CATEGORIAS.map((cat) => (
-          <div key={cat.nombre} className="col-12 col-md-6 col-lg-4">
-            <div className="p-3 rounded-4 bg-white shadow-glam h-100">
-              <span className="badge badge-gold mb-2">{cat.nombre}</span>
-              <p className="text-muted small mb-0">{cat.detalle}</p>
+      <section className="mb-5" aria-labelledby="valores-titulo">
+        <h3 id="valores-titulo" className="fw-bold text-center mb-4" style={{ color: '#c2185b' }}>
+          Nuestros valores
+        </h3>
+        <div className="row g-4">
+          {VALORES.map((valor) => (
+            <div key={valor.titulo} className="col-12 col-sm-6 col-lg-3">
+              <article className="p-4 product-card-glam shadow-glam h-100">
+                <h5 className="fw-bold mb-2">{valor.titulo}</h5>
+                <p className="text-muted small mb-0">{valor.texto}</p>
+              </article>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </section>
 
-      <div className="p-4 p-md-5 rounded-4 bg-white shadow-glam text-center">
+      <section className="mb-5" aria-labelledby="categorias-nosotros-titulo">
+        <h3 id="categorias-nosotros-titulo" className="fw-bold text-center mb-4" style={{ color: '#c2185b' }}>
+          Qué encontrarás en la tienda
+        </h3>
+        <div className="row g-3">
+          {CATEGORIAS.map((cat) => (
+            <div key={cat.nombre} className="col-12 col-md-6 col-lg-4">
+              <article className="p-3 rounded-4 bg-white shadow-glam h-100">
+                <span className="badge badge-gold mb-2">{cat.nombre}</span>
+                <p className="text-muted small mb-0">{cat.detalle}</p>
+              </article>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="p-4 p-md-5 rounded-4 bg-white shadow-glam text-center" aria-label="Explorar catálogo">
         <h4 className="fw-bold mb-2" style={{ color: '#c2185b' }}>
           ¿Lista para encontrar tu próximo favorito?
         </h4>
@@ -134,7 +161,7 @@ export default function Nosotros() {
             Contáctanos
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
