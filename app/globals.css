@@ -14,14 +14,16 @@ body {
   margin: 0;
 }
 
-/* Efectos de sombra suaves para contenedores */
 .shadow-glam {
   box-shadow: 0 10px 25px rgba(194, 24, 91, 0.08) !important;
   border: 1px solid rgba(212, 175, 55, 0.2) !important;
 }
 
-/* Tarjetas de productos */
 .product-card-glam {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   background-color: var(--card-bg);
   border-radius: 12px;
@@ -32,21 +34,61 @@ body {
   box-shadow: 0 12px 30px rgba(194, 24, 91, 0.15) !important;
 }
 
-/* Botones glamurosos */
+.product-card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--bg-soft);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.product-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card-glam:hover .product-card-img-wrap img {
+  transform: scale(1.03);
+}
+
+.product-card-body-glam {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1rem;
+}
+
+.product-card-footer-glam {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .btn-glam {
   background: linear-gradient(135deg, #c2185b, #e91e63);
   color: white !important;
   border: none;
   font-weight: 600;
   border-radius: 20px;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .btn-glam:hover {
   opacity: 0.9;
 }
 
-/* Insignias/Badges dorados */
+.btn-glam:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .badge-gold {
   background-color: #fdf6e2;
   color: #8a6d1c;
@@ -54,4 +96,112 @@ body {
   font-weight: 600;
   border-radius: 12px;
   padding: 4px 10px;
+}
+
+
+.panel-header-glam {
+  background: linear-gradient(135deg, #fff9fa 0%, #fdeef3 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card-glam {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-left: 4px solid var(--accent-rose);
+  padding: 1rem 1.25rem;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card-glam:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(194, 24, 91, 0.08);
+}
+
+.table-wrapper-glam {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-glam {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.table-glam thead th {
+  background-color: #fdf2f6;
+  color: #6d0b34;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid rgba(194, 24, 91, 0.2);
+  white-space: nowrap;
+  padding: 0.85rem 1rem;
+}
+
+.table-glam tbody td {
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.table-glam tbody tr:hover {
+  background-color: #fff9fb;
+}
+
+.status-badge-ok {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.status-badge-low {
+  background-color: #fff8e1;
+  color: #8d6e00;
+  border: 1px solid #ffe082;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.status-badge-out {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .panel-header-glam {
+    padding: 1rem;
+  }
+
+  .product-card-body-glam {
+    padding: 0.85rem;
+  }
+
+  .table-glam thead th,
+  .table-glam tbody td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.84rem;
+  }
 }
