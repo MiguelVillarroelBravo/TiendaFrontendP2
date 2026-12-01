@@ -20,12 +20,15 @@ function estadoProductoInfo(producto: ProductoDto): {
   clase: string;
 } {
   if (!producto.activo) {
-    return { etiqueta: 'Inactivo', clase: 'bg-secondary' };
+    return { etiqueta: 'Inactivo', clase: 'status-badge-out' };
   }
   if (producto.stock <= 0 || !producto.disponible) {
-    return { etiqueta: 'Agotado', clase: 'bg-danger' };
+    return { etiqueta: 'Agotado', clase: 'status-badge-out' };
   }
-  return { etiqueta: 'Disponible', clase: 'bg-success' };
+  if (producto.stock <= 5) {
+    return { etiqueta: 'Disponible', clase: 'status-badge-low' };
+  }
+  return { etiqueta: 'Disponible', clase: 'status-badge-ok' };
 }
 
 function VendedorContent() {
@@ -103,7 +106,7 @@ function VendedorContent() {
 
   return (
     <div className="container my-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div className="panel-header-glam d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
           <span className="badge badge-gold mb-2">Solo lectura</span>
           <h1 className="fw-bold mb-1" style={{ color: '#c2185b' }}>
@@ -112,6 +115,14 @@ function VendedorContent() {
           <p className="text-muted mb-0">
             Consulta el inventario de productos y el detalle de las órdenes registradas.
           </p>
+        </div>
+        <div className="d-flex flex-wrap gap-2 small text-muted">
+          <span className="badge bg-white text-dark border px-3 py-2">
+            Productos: <strong>{productos.length}</strong>
+          </span>
+          <span className="badge bg-white text-dark border px-3 py-2">
+            Órdenes: <strong>{boletas.length}</strong>
+          </span>
         </div>
       </div>
 
@@ -150,7 +161,7 @@ function VendedorContent() {
       {tabActiva === 'productos' && (
         <section
           aria-label="Listado de productos"
-          className="p-4 rounded-4 bg-white shadow-glam"
+          className="p-3 p-md-4 rounded-4 bg-white shadow-glam"
           data-testid="vendedor-seccion-productos"
         >
           <div className="row g-3 align-items-center mb-4">
@@ -168,7 +179,7 @@ function VendedorContent() {
             <div className="col-12 col-md-5 text-md-end">
               <button
                 type="button"
-                className="btn btn-outline-secondary btn-sm fw-semibold"
+                className="btn btn-outline-secondary btn-sm fw-semibold w-100 w-md-auto"
                 onClick={() => void cargarProductos()}
               >
                 Actualizar listado
@@ -199,10 +210,10 @@ function VendedorContent() {
               No se encontraron productos para el criterio ingresado.
             </div>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
+            <div className="table-responsive table-wrapper-glam">
+              <table className="table table-hover table-glam">
                 <thead>
-                  <tr className="text-muted small">
+                  <tr>
                     <th>ID</th>
                     <th>Nombre</th>
                     <th>Marca</th>
@@ -227,7 +238,7 @@ function VendedorContent() {
                         </td>
                         <td className="text-center">{producto.stock}</td>
                         <td className="text-center">
-                          <span className={`badge ${estado.clase}`}>{estado.etiqueta}</span>
+                          <span className={estado.clase}>{estado.etiqueta}</span>
                         </td>
                         <td className="text-end">
                           <button
@@ -252,7 +263,7 @@ function VendedorContent() {
               className="mt-4 p-4 rounded-4 border bg-light"
               data-testid="vendedor-producto-detail-panel"
             >
-              <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+              <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <div>
                   <span className="badge badge-gold mb-1">
                     Producto #{productoSeleccionado.id}
@@ -279,9 +290,7 @@ function VendedorContent() {
                 </div>
                 <div className="col-12 col-md-4">
                   <strong>Estado:</strong>{' '}
-                  <span
-                    className={`badge ${estadoProductoInfo(productoSeleccionado).clase}`}
-                  >
+                  <span className={estadoProductoInfo(productoSeleccionado).clase}>
                     {estadoProductoInfo(productoSeleccionado).etiqueta}
                   </span>
                 </div>
@@ -304,11 +313,11 @@ function VendedorContent() {
       {tabActiva === 'ordenes' && (
         <section
           aria-label="Listado de órdenes"
-          className="p-4 rounded-4 bg-white shadow-glam"
+          className="p-3 p-md-4 rounded-4 bg-white shadow-glam"
           data-testid="vendedor-seccion-ordenes"
         >
           <div className="row g-3 align-items-center mb-4">
-            <div className="col-12 col-md-6 d-flex align-items-center gap-2">
+            <div className="col-12 col-md-6 d-flex flex-column flex-sm-row align-items-sm-center gap-2">
               <label
                 htmlFor="vendedor-filtro-estado"
                 className="fw-semibold small text-nowrap mb-0"
@@ -333,7 +342,7 @@ function VendedorContent() {
             <div className="col-12 col-md-6 text-md-end">
               <button
                 type="button"
-                className="btn btn-outline-secondary btn-sm fw-semibold"
+                className="btn btn-outline-secondary btn-sm fw-semibold w-100 w-md-auto"
                 onClick={() => void cargarBoletas(estadoFiltro)}
               >
                 Actualizar órdenes
@@ -364,10 +373,10 @@ function VendedorContent() {
               No hay órdenes registradas para el filtro seleccionado.
             </div>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
+            <div className="table-responsive table-wrapper-glam">
+              <table className="table table-hover table-glam">
                 <thead>
-                  <tr className="text-muted small">
+                  <tr>
                     <th>N° Boleta</th>
                     <th>Fecha</th>
                     <th>Cliente</th>
@@ -428,7 +437,7 @@ function VendedorContent() {
                     Emitida el {formatearFechaCL(boletaSeleccionada.fechaEmision)}
                   </small>
                 </div>
-                <div className="d-flex align-items-center gap-2">
+                <div className="d-flex flex-wrap align-items-center gap-2">
                   <span className={`badge ${claseBadgeEstado(boletaSeleccionada.estado)} px-3 py-2`}>
                     {boletaSeleccionada.estado}
                   </span>
@@ -457,10 +466,10 @@ function VendedorContent() {
                 )}
               </div>
 
-              <div className="table-responsive">
-                <table className="table table-sm bg-white align-middle mb-0">
+              <div className="table-responsive table-wrapper-glam">
+                <table className="table table-sm table-glam bg-white mb-0">
                   <thead>
-                    <tr className="text-muted small">
+                    <tr>
                       <th>Producto</th>
                       <th className="text-center">Cantidad</th>
                       <th className="text-end">Precio unitario</th>
