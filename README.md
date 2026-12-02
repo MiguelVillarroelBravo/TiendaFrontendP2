@@ -1,6 +1,6 @@
 # Norbert Makeup - Tienda de Maquillaje Online (Frontend Full-Stack)
 
-Aplicación web frontend de comercio electrónico desarrollada para **Norbert Makeup**, construida con **React 19**, **Next.js (App Router)**, **TypeScript** y **Bootstrap 5**. Está integrada de extremo a extremo con la API REST desarrollada en **Spring Boot** desplegada en **Render** y persistencia en **PostgreSQL (Supabase)**, incorporando autenticación mediante **JWT**, control de acceso basado en roles (**RBAC**), gestión de estado global para el carrito de compras y una suite de **28 pruebas unitarias automatizadas** con **Jasmine**, **Karma** e **Istanbul**.
+Aplicación web frontend de comercio electrónico desarrollada para **Norbert Makeup**, construida con **React 19**, **Next.js (App Router)**, **TypeScript** y **Bootstrap 5**. Está integrada de extremo a extremo con la API REST desarrollada en **Spring Boot** desplegada en **Render** y persistencia en **PostgreSQL (Supabase)**, incorporando autenticación mediante **JWT**, control de acceso basado en roles (**RBAC**), gestión de estado global para el carrito de compras y una suite de **32 pruebas unitarias automatizadas** con **Jasmine**, **Karma** e **Istanbul**.
 
 ---
 
@@ -29,7 +29,7 @@ El sistema opera bajo una arquitectura desacoplada cliente-servidor:
   * **Cliente (`/checkout` y `/mis-pedidos`):** Flujo completo de compra conectado al backend que genera comprobante/boleta oficial, descuenta automáticamente el stock en Supabase y permite consultar el historial de pedidos.
 * **Carrito de Compras Global (`CartContext`):** Gestión reactiva mediante React Context API para agregar ítems, eliminar productos, vaciar el carrito y calcular subtotales y totales en pesos chilenos (`CLP`).
 * **Diseño Responsivo:** Interfaz adaptable a dispositivos móviles, tablets y escritorio utilizando el sistema de grillas de **Bootstrap 5** combinado con estilos personalizados (`globals.css`).
-* **Testing Unitario y Cobertura:** Suite de **28 pruebas unitarias** ejecutadas en `ChromeHeadless` con reportes de cobertura generados por **Istanbul**.
+* **Testing Unitario y Cobertura:** Suite de **32 pruebas unitarias** ejecutadas en `ChromeHeadless` con reportes de cobertura generados por **Istanbul**.
 
 ---
 
@@ -72,7 +72,8 @@ TiendaFrontendP2/
 │   ├── globals.css          # Estilos personalizados y paleta de colores
 │   ├── layout.tsx           # Layout raíz con proveedores globales y Navbar
 │   └── page.tsx             # Página principal (Catálogo + Carrito)
-├── spec/                    # Suite de 28 pruebas unitarias y Mocks
+├── spec/                    # Suite de 32 pruebas unitarias y Mocks
+│   ├── eft-semantics.spec.tsx # Pruebas de HTML5 semántico, Footer, imágenes, video y stock crítico
 │   └── mocks.ts             # Datos simulados para aislamiento de pruebas
 ├── karma.conf.js            # Configuración de Karma, Webpack e Istanbul
 ├── tsconfig.json            # Configuración principal de TypeScript
@@ -139,7 +140,7 @@ Para validar los distintos niveles de acceso (RBAC) y flujos en el entorno conec
 
 ## Ejecución de Pruebas Unitarias y Cobertura
 
-El proyecto cuenta con **28 pruebas unitarias** configuradas con **Jasmine** y **Karma**, verificando renderizado de componentes, flujo de contexto, validaciones de formularios, roles, páginas informativas y cálculos del carrito.
+El proyecto cuenta con **32 pruebas unitarias** configuradas con **Jasmine** y **Karma**, verificando renderizado de componentes, flujo de contexto, validaciones de formularios, roles, páginas informativas, cálculos del carrito y requisitos técnicos EFT (`spec/eft-semantics.spec.tsx`).
 
 Para ejecutar la suite de pruebas en modo headless y generar el reporte de cobertura:
 
@@ -159,4 +160,4 @@ Al finalizar la ejecución, el reporte interactivo HTML de cobertura generado po
 * `npm run dev` — Inicia el entorno de desarrollo en `http://localhost:3000`.
 * `npm run build` — Compila la aplicación para producción.
 * `npm run start` — Inicia el servidor de producción de Next.js.
-* `npm test` — Ejecuta las 28 pruebas unitarias con Karma + Jasmine y genera el reporte de cobertura con Istanbul.
+* `npm test` — Ejecuta las 32 pruebas unitarias con Karma + Jasmine y genera el reporte de cobertura con Istanbul.
